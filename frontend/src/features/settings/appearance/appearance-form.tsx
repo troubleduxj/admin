@@ -20,7 +20,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 const appearanceFormSchema = z.object({
-  theme: z.enum(['light', 'dark']),
+  theme: z.enum(['light', 'dark', 'red', 'rose', 'orange', 'green', 'blue', 'yellow', 'violet']),
   font: z.enum(fonts),
 })
 
@@ -32,7 +32,7 @@ export function AppearanceForm() {
 
   // This can come from your database or API.
   const defaultValues: Partial<AppearanceFormValues> = {
-    theme: theme as 'light' | 'dark',
+    theme: theme as 'light' | 'dark' | 'red' | 'rose' | 'orange' | 'green' | 'blue' | 'yellow' | 'violet',
     font,
   }
 
@@ -96,14 +96,14 @@ export function AppearanceForm() {
               <RadioGroup
                 onValueChange={field.onChange}
                 defaultValue={field.value}
-                className='grid max-w-md grid-cols-2 gap-8 pt-2'
+                className='grid max-w-6xl grid-cols-3 gap-6 pt-2'
               >
-                <FormItem>
-                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
                     <FormControl>
                       <RadioGroupItem value='light' className='sr-only' />
                     </FormControl>
-                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1'>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
                       <div className='space-y-2 rounded-sm bg-[#ecedef] p-2'>
                         <div className='space-y-2 rounded-md bg-white p-2 shadow-xs'>
                           <div className='h-2 w-[80px] rounded-lg bg-[#ecedef]' />
@@ -113,23 +113,17 @@ export function AppearanceForm() {
                           <div className='h-4 w-4 rounded-full bg-[#ecedef]' />
                           <div className='h-2 w-[100px] rounded-lg bg-[#ecedef]' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-[#ecedef]' />
-                          <div className='h-2 w-[100px] rounded-lg bg-[#ecedef]' />
-                        </div>
                       </div>
                     </div>
-                    <span className='block w-full p-2 text-center font-normal'>
-                      Light
-                    </span>
                   </FormLabel>
+                  <div className='text-center text-sm font-medium'>Light</div>
                 </FormItem>
-                <FormItem>
-                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
                     <FormControl>
                       <RadioGroupItem value='dark' className='sr-only' />
                     </FormControl>
-                    <div className='border-muted bg-popover hover:bg-accent hover:text-accent-foreground items-center rounded-md border-2 p-1'>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
                       <div className='space-y-2 rounded-sm bg-slate-950 p-2'>
                         <div className='space-y-2 rounded-md bg-slate-800 p-2 shadow-xs'>
                           <div className='h-2 w-[80px] rounded-lg bg-slate-400' />
@@ -139,16 +133,150 @@ export function AppearanceForm() {
                           <div className='h-4 w-4 rounded-full bg-slate-400' />
                           <div className='h-2 w-[100px] rounded-lg bg-slate-400' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-slate-400' />
-                          <div className='h-2 w-[100px] rounded-lg bg-slate-400' />
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Dark</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='red' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-red-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-red-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-red-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-red-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-red-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-red-200' />
                         </div>
                       </div>
                     </div>
-                    <span className='block w-full p-2 text-center font-normal'>
-                      Dark
-                    </span>
                   </FormLabel>
+                  <div className='text-center text-sm font-medium'>Red</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='rose' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-rose-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-rose-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-rose-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-rose-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-rose-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-rose-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Rose</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='orange' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-orange-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-orange-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-orange-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-orange-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-orange-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-orange-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Orange</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='green' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-green-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-green-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-green-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-green-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-green-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-green-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Green</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='blue' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-blue-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-blue-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-blue-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-blue-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-blue-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-blue-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Blue</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='yellow' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-yellow-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-yellow-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-yellow-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-yellow-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-yellow-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-yellow-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Yellow</div>
+                </FormItem>
+                <FormItem className='space-y-2'>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary cursor-pointer'>
+                    <FormControl>
+                      <RadioGroupItem value='violet' className='sr-only' />
+                    </FormControl>
+                    <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1 transition-colors'>
+                      <div className='space-y-2 rounded-sm bg-violet-50 p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs border-l-4 border-violet-500'>
+                          <div className='h-2 w-[80px] rounded-lg bg-violet-200' />
+                          <div className='h-2 w-[100px] rounded-lg bg-violet-100' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-4 w-4 rounded-full bg-violet-500' />
+                          <div className='h-2 w-[100px] rounded-lg bg-violet-200' />
+                        </div>
+                      </div>
+                    </div>
+                  </FormLabel>
+                  <div className='text-center text-sm font-medium'>Violet</div>
                 </FormItem>
               </RadioGroup>
             </FormItem>

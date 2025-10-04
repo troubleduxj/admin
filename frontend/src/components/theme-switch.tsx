@@ -52,6 +52,55 @@ export function ThemeSwitch() {
             className={cn('ms-auto', theme !== 'system' && 'hidden')}
           />
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('red')}>
+          Red
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'red' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('rose')}>
+          Rose
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'rose' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('orange')}>
+          Orange
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'orange' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('green')}>
+          Green
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'green' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('blue')}>
+          Blue
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'blue' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('yellow')}>
+          Yellow
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'yellow' && 'hidden')}
+          />
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme('violet')}>
+          Violet
+          <Check
+            size={14}
+            className={cn('ms-auto', theme !== 'violet' && 'hidden')}
+          />
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

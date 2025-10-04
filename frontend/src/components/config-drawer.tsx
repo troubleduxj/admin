@@ -11,6 +11,7 @@ import { IconSidebarSidebar } from '@/assets/custom/icon-sidebar-sidebar'
 import { IconThemeDark } from '@/assets/custom/icon-theme-dark'
 import { IconThemeLight } from '@/assets/custom/icon-theme-light'
 import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
+import { IconThemeColored } from '@/assets/custom/icon-theme-colored'
 import { cn } from '@/lib/utils'
 import { useDirection } from '@/context/direction-provider'
 import { type Collapsible, useLayout } from '@/context/layout-provider'
@@ -170,6 +171,74 @@ function RadioGroupItem({
 
 function ThemeConfig() {
   const { defaultTheme, theme, setTheme } = useTheme()
+  
+  const themeOptions = [
+    {
+      value: 'system',
+      label: 'System',
+      icon: IconThemeSystem,
+    },
+    {
+      value: 'light',
+      label: 'Light',
+      icon: IconThemeLight,
+    },
+    {
+      value: 'dark',
+      label: 'Dark',
+      icon: IconThemeDark,
+    },
+    {
+      value: 'red',
+      label: 'Red',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#dc2626' themeName='red' {...props} />
+      ),
+    },
+    {
+      value: 'rose',
+      label: 'Rose',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#e11d48' themeName='rose' {...props} />
+      ),
+    },
+    {
+      value: 'orange',
+      label: 'Orange',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#ea580c' themeName='orange' {...props} />
+      ),
+    },
+    {
+      value: 'green',
+      label: 'Green',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#16a34a' themeName='green' {...props} />
+      ),
+    },
+    {
+      value: 'blue',
+      label: 'Blue',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#2563eb' themeName='blue' {...props} />
+      ),
+    },
+    {
+      value: 'yellow',
+      label: 'Yellow',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#ca8a04' themeName='yellow' {...props} />
+      ),
+    },
+    {
+      value: 'violet',
+      label: 'Violet',
+      icon: (props: SVGProps<SVGSVGElement>) => (
+        <IconThemeColored color='#7c3aed' themeName='violet' {...props} />
+      ),
+    },
+  ]
+
   return (
     <div>
       <SectionTitle
@@ -180,32 +249,16 @@ function ThemeConfig() {
       <Radio
         value={theme}
         onValueChange={setTheme}
-        className='grid w-full max-w-md grid-cols-3 gap-4'
+        className='grid w-full max-w-md grid-cols-3 gap-3'
         aria-label='Select theme preference'
         aria-describedby='theme-description'
       >
-        {[
-          {
-            value: 'system',
-            label: 'System',
-            icon: IconThemeSystem,
-          },
-          {
-            value: 'light',
-            label: 'Light',
-            icon: IconThemeLight,
-          },
-          {
-            value: 'dark',
-            label: 'Dark',
-            icon: IconThemeDark,
-          },
-        ].map((item) => (
+        {themeOptions.map((item) => (
           <RadioGroupItem key={item.value} item={item} isTheme />
         ))}
       </Radio>
       <div id='theme-description' className='sr-only'>
-        Choose between system preference, light mode, or dark mode
+        Choose between system preference, light mode, dark mode, or color themes
       </div>
     </div>
   )
